@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>llms.txt Foundry — Live AI-Search / GEO &amp; Citation Readiness Compiler</title>
+<meta name="description" content="Audit whether ChatGPT Search, Perplexity, Claude &amp; Google AI Overviews can read and cite your site. Inspect robots.txt AI-bot blocks, live /llms.txt, and JSON-LD — then export a ready-to-deploy GEO pack."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root { --bg:#F4F6F4; --surface:#FFFFFF; --ink:#0E1A17; --muted:#4E5E59; --accent:#0F766E; --line:rgba(14,26,23,0.12); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif; line-height:1.55; }
+  .top { border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:rgba(255,255,255,0.92); position:sticky; top:0; z-index:20; backdrop-filter:blur(8px); }
+  .brand { font-family:'Newsreader',serif; font-size:1.25rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:42px 22px 76px; }
+  .eyebrow { font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:10px; }
+  h1 { font-family:'Newsreader',serif; font-size:clamp(2.3rem,5vw,3.9rem); line-height:1.03; letter-spacing:-0.025em; margin:0 0 12px; font-weight:600; }
+  .sub { font-size:1.04rem; color:var(--muted); max-width:700px; margin:0 0 26px; }
+  .scan-box { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 8px 30px rgba(14,26,23,0.05); }
+  .scan-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .scan-in { flex:1; min-width:240px; padding:13px 15px; border-radius:9px; border:1px solid rgba(14,26,23,0.22); font:500 0.98rem 'IBM Plex Mono',monospace; }
+  .scan-btn { padding:13px 22px; border:none; border-radius:9px; background:var(--accent); color:#fff; font:700 0.95rem inherit; cursor:pointer; }
+  .scan-btn:hover { filter:brightness(1.08); }
+  .samples { margin-top:10px; display:flex; gap:7px; flex-wrap:wrap; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--muted); }
+  .chip { padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--bg); cursor:pointer; font:inherit; color:var(--ink); }
+  .chip:hover { border-color:var(--accent); color:var(--accent); }
+  .results { margin-top:26px; display:grid; grid-template-columns:1.35fr 0.85fr; gap:22px; align-items:start; }
+  @media (max-width:880px) { .results { grid-template-columns:1fr; } }
+  .hidden { display:none !important; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 18px; font-size:0.86rem; }
+  th { text-align:left; font-family:'IBM Plex Mono',monospace; font-size:0.7rem; text-transform:uppercase; color:var(--muted); padding:8px 6px; border-bottom:1.5px solid var(--ink); }
+  td { padding:9px 6px; border-bottom:1px solid var(--line); }
+  pre.draft { background:#0F172A; color:#E2E8F0; padding:16px; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:0.76rem; overflow-x:auto; white-space:pre-wrap; margin:10px 0 0; }
+  .pwyw-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:14px 0; }
+  .pwyw-btn { padding:11px 8px; border-radius:9px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; font:inherit; text-align:center; }
+  .pwyw-btn.selected { border-color:var(--accent); background:#ECFEFF; }
+  .pwyw-p { font-family:'Newsreader',serif; font-size:1.6rem; font-weight:700; display:block; line-height:1.1; }
+  .pwyw-l { font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--muted); }
+  .buy-btn { width:100%; padding:14px 18px; border:none; border-radius:9px; background:var(--accent); color:#fff; font:700 0.96rem inherit; cursor:pointer; }
+  .buy-btn:hover { filter:brightness(1.08); }
+  .files { margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:0.74rem; color:var(--muted); line-height:1.68; background:var(--bg); padding:13px; border-radius:9px; border:1px solid var(--line); }
+  .files strong { color:var(--ink); }
+  .footer { margin-top:52px; padding-top:18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.78rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="./" class="brand">llms.txt Foundry</a>
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--muted);">AI-Search / GEO &amp; Citation Readiness · Official MCP: <code>io.github.buckrosen/llms-txt-foundry</code></div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">For B2B SaaS, DevTools &amp; Agencies whose buyers ask ChatGPT, Claude &amp; Perplexity first</div>
+  <h1>Make sure AI search engines cite your product accurately.</h1>
+  <p class="sub">Paste your domain to inspect live AI crawler rules (<code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>Google-Extended</code>), verify <code>/llms.txt</code> &amp; Schema.org JSON-LD, and preview a live drafted <code>llms.txt</code> built from your actual pages.</p>
+
+  <section class="scan-box">
+    <div class="scan-row">
+      <input id="urlIn" class="scan-in" type="text" placeholder="https://your-saas-or-docs.com"/>
+      <button id="scanBtn" type="button" class="scan-btn">Audit AI-Search Readiness →</button>
+    </div>
+    <div class="samples">
+      <span>Try live:</span>
+      <button type="button" class="chip" data-u="stripe.com">stripe.com</button>
+      <button type="button" class="chip" data-u="linear.app">linear.app</button>
+      <button type="button" class="chip" data-u="example.com">example.com</button>
+    </div>
+    <div id="statusMsg" style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--accent);"></div>
+  </section>
+
+  <section id="results" class="results hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px;">
+        <div>
+          <div id="resDomain" style="font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--muted);"></div>
+          <h2 id="resScore" style="margin:3px 0 0;font-family:'Newsreader',serif;font-size:1.75rem;"></h2>
+        </div>
+        <div id="gradePill" style="padding:8px 16px;border-radius:10px;font-family:'Newsreader',serif;font-size:1.7rem;font-weight:700;"></div>
+      </div>
+
+      <h3 style="margin:0 0 6px;font-size:0.95rem;">Live AI Crawler Access Matrix (<code>/robots.txt</code>)</h3>
+      <table><thead><tr><th>Crawler</th><th>AI Engine</th><th>Live Status</th></tr></thead><tbody id="botRows"></tbody></table>
+
+      <h3 style="margin:14px 0 6px;font-size:0.95rem;">Live Findings</h3>
+      <div id="findingsList" style="font-size:0.86rem;"></div>
+
+      <h3 style="margin:18px 0 4px;font-size:0.95rem;">Auto-Synthesized <code>/llms.txt</code> Preview (from your live pages)</h3>
+      <pre id="llmsPreview" class="draft"></pre>
+    </div>
+
+    <aside class="card" style="position:sticky;top:76px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);text-transform:uppercase;">Domain GEO Deployment Pack</div>
+      <h3 style="margin:6px 0 8px;font-size:1.22rem;" id="packTitle">Deploy full AI-Search readiness in 60s</h3>
+      <p style="font-size:0.85rem;color:var(--muted);margin:0 0 12px;">Download a custom-compiled ZIP tailored to your live site — drop into <code>public/</code> or paste the included prompt into Cursor/Claude Code.</p>
+
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);text-transform:uppercase;">Pay What It's Worth</div>
+      <div class="pwyw-grid">
+        <button type="button" class="pwyw-btn" data-c="500"><span class="pwyw-p">$5</span><span class="pwyw-l">Indie</span></button>
+        <button type="button" class="pwyw-btn selected" data-c="1900"><span class="pwyw-p">$19</span><span class="pwyw-l">Suggested</span></button>
+        <button type="button" class="pwyw-btn" data-c="3900"><span class="pwyw-p">$39</span><span class="pwyw-l">Agency</span></button>
+      </div>
+
+      <button id="buyBtn" type="button" class="buy-btn">Download GEO Pack ZIP — $19</button>
+      <div style="font-size:0.73rem;color:var(--muted);text-align:center;margin-top:8px;">No account · No subscription · 1-tap Apple Pay / Card → instant .zip</div>
+      <div id="buyMsg" style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--accent);"></div>
+
+      <div class="files">
+        <strong>Compiled specifically for your domain:</strong><br/>
+        ├── llms.txt (llmstxt.org compliant)<br/>
+        ├── llms-full.txt (deep Markdown context)<br/>
+        ├── schema-jsonld.html (Org + SoftwareApp)<br/>
+        ├── robots-ai-patch.txt (AI citation policy)<br/>
+        ├── AGENT-GEO-PROMPT.txt (1-paste deploy)<br/>
+        └── GEO-AUDIT-REPORT.html (shareable report)
+      </div>
+    </aside>
+  </section>
+
+  <footer class="footer">
+    <div>Polite live public crawl · Strictly adheres to llmstxt.org &amp; Schema.org standards</div>
+    <div><a href="https://github.com/buckrosen/llms-txt-foundry" target="_blank" style="color:var(--muted);text-decoration:none;">GitHub + MCP Server ↗</a></div>
+  </footer>
+</main>
+
+<script>
+let API_BASE = "";
+let state = { sessionId: "", lastUrl: "", amountCents: 1900 };
+
+async function loadOrigin() {
+  try {
+    const cfg = await (await fetch("https://buckrosen.github.io/antislop-kit/api-origin.json?_=" + Date.now())).json();
+    if (cfg.api_base) API_BASE = cfg.api_base.replace(/\/$/, "");
+  } catch (e) {}
+}
+function esc(s) { return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function runGeo(overrideUrl) {
+  const url = (overrideUrl || document.getElementById("urlIn").value || "").trim();
+  if (!url) return;
+  document.getElementById("urlIn").value = url;
+  if (!API_BASE) await loadOrigin();
+  const st = document.getElementById("statusMsg");
+  st.textContent = "Crawling /robots.txt AI-bot rules, /llms.txt, JSON-LD schema & headings...";
+  try {
+    const d = await (await fetch(API_BASE + "/api/geo/scan", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ url, session_id: state.sessionId })
+    })).json();
+    if (!d.ok) { st.textContent = d.error || "Audit failed"; return; }
+    state.sessionId = d.session_id || state.sessionId;
+    state.lastUrl = d.final_url || url;
+    st.textContent = "";
+    document.getElementById("results").classList.remove("hidden");
+    document.getElementById("resDomain").textContent = d.final_url;
+    document.getElementById("resScore").textContent = `AI-Citation Readiness: ${d.score}/100`;
+    document.getElementById("packTitle").textContent = `Deploy GEO pack for ${d.domain}`;
+    const gp = document.getElementById("gradePill");
+    gp.textContent = "Grade " + d.grade;
+    gp.style.background = d.score >= 75 ? "#DCFCE7" : (d.score >= 50 ? "#FEF3C7" : "#FEE2E2");
+    gp.style.color = d.score >= 75 ? "#166534" : (d.score >= 50 ? "#92400E" : "#991B1B");
+
+    document.getElementById("botRows").innerHTML = (d.bot_matrix || []).map(b => `
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace;font-weight:600;">${esc(b.bot)}</td>
+        <td>${esc(b.role)}</td>
+        <td style="font-weight:700;color:${b.status.startsWith("blocked") ? "#DC2626" : "#15803D"};">${esc(b.status)}</td>
+      </tr>`).join("");
+    document.getElementById("findingsList").innerHTML = (d.findings || []).map(f => `
+      <div style="padding:9px 11px;border-radius:8px;background:var(--bg);border:1px solid var(--line);margin-bottom:7px;">
+        <strong style="color:${f.severity==="critical" ? "#B91C1C" : (f.severity==="warning" ? "#B45309" : "#15803D")};">[${f.severity.toUpperCase()}]</strong>
+        <strong>${esc(f.title)}</strong> — <span style="color:var(--muted);">${esc(f.detail)}</span>
+      </div>`).join("");
+    document.getElementById("llmsPreview").textContent = d.llms_txt_preview || "";
+  } catch (e) { st.textContent = "Crawler reconnecting — retry in a moment."; }
+}
+
+document.getElementById("scanBtn").addEventListener("click", () => runGeo());
+document.getElementById("urlIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runGeo(); } });
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => runGeo(c.dataset.u)));
+
+document.querySelectorAll(".pwyw-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".pwyw-btn").forEach(x => x.classList.remove("selected"));
+  b.classList.add("selected");
+  state.amountCents = Number(b.dataset.c || 1900);
+  document.getElementById("buyBtn").textContent = `Download GEO Pack ZIP — $${Math.round(state.amountCents/100)}`;
+}));
+
+document.getElementById("buyBtn").addEventListener("click", async () => {
+  if (!state.lastUrl) return;
+  const msg = document.getElementById("buyMsg");
+  msg.textContent = "Compiling custom llms.txt + JSON-LD pack & opening Stripe Checkout...";
+  try {
+    const chk = await (await fetch(API_BASE + "/api/geo/checkout", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ url: state.lastUrl, amount_cents: state.amountCents, session_id: state.sessionId })
+    })).json();
+    if (chk.checkout_url) window.location.href = chk.checkout_url;
+    else msg.textContent = chk.error || "Checkout unavailable";
+  } catch (e) { msg.textContent = "Connection hiccup — please retry."; }
+});
+
+loadOrigin();
+</script>
+</body>
+</html>
