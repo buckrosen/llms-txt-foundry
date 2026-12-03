@@ -3,7 +3,7 @@
   "name": "io.github.buckrosen/llms-txt-foundry",
   "title": "llms.txt Foundry \u2014 AI-Search / GEO & Schema Compiler",
   "description": "Audit AI crawler robots.txt rules, live /llms.txt & JSON-LD schema, and compile custom GEO packs.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://buckrosen.github.io/llms-txt-foundry/",
   "repository": {
     "url": "https://github.com/buckrosen/llms-txt-foundry",
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://can-consistently-parliament-concerned.trycloudflare.com/mcp-geo"
+      "url": "https://declined-collective-supplement-oriented.trycloudflare.com/mcp-geo"
     }
   ]
 }
